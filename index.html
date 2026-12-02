@@ -46,12 +46,6 @@
     body, .title.is-3, .title, .subtitle, .button, .copy-bibtex-btn { font-family: 'Noto Sans', sans-serif !important; }
     .publication-title, .publication-authors, .teaser { font-family: 'Google Sans', sans-serif !important; }
     .figure-img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 12px; }
-    .stat-box { padding: 1.25rem 0.5rem; }
-    .stat-num { font-size: 2.5rem; font-weight: 800; color: #2563eb; line-height: 1.1; }
-    .stat-label { font-size: 0.95rem; color: #4a4a4a; }
-    .attack-card { background: #fff; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.08); text-align: left; }
-    .attack-card h4 { font-weight: 700; margin-bottom: 0.4rem; }
-    .attack-card .tag { margin-left: 0.4rem; }
     table.results td, table.results th { text-align: center; vertical-align: middle; }
     table.results td:first-child, table.results th:first-child { text-align: left; }
   </style>
@@ -101,6 +95,12 @@
                     <span>Code &amp; Threat Catalog</span>
                   </a>
                 </span>
+                <span class="link-block">
+                  <a href="https://ap2-protocol.org/" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-book"></i></span>
+                    <span>AP2 Documentation</span>
+                  </a>
+                </span>
               </div>
             </div>
           </div>
@@ -117,7 +117,7 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              The Agent Payments Protocol (AP2), introduced by Google, enables large language model (LLM)-driven shopping
+              The <a href="https://ap2-protocol.org/" target="_blank">Agent Payments Protocol (AP2)</a>, introduced by Google, enables large language model (LLM)-driven shopping
               agents to authorize and execute payments on behalf of users. Its signed Checkout and Payment Mandates protect
               the integrity of transaction data after signing. Agent interactions and external inputs that shape a
               transaction before authorization remain outside that protection, including Agent-to-Agent Protocol (A2A)
@@ -160,46 +160,19 @@
     </div>
   </section>
 
-  <!-- Key numbers -->
-  <section class="section" style="padding-top: 1rem; padding-bottom: 2rem;">
-    <div class="container is-max-desktop">
-      <div class="columns is-mobile is-multiline is-centered has-text-centered">
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">48</div><div class="stat-label">threats cataloged</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">attack families</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">deployment architectures</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">8</div><div class="stat-label">High-risk threats (AIVSS)</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">proof-of-concept attacks</div></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Lifecycle and architectures -->
-  <section class="section">
+  <section class="section" style="padding-top: 1rem;">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
-          <h2 class="title is-3">Lifecycle and Deployment Architectures</h2>
-          <div class="content has-text-justified">
-            <p>
-              We divide the AP2 transaction lifecycle into five analytical phases: preparation (P1), context formation
-              (P2), mandate authorization (P3), verification and consumption (P4), and post-transaction retention (P5).
-              The Human-Present (HP) and Human-Not-Present (HNP) flows order these phases differently.
-            </p>
-          </div>
+          <h2 class="title is-3">Lifecycle and Architectures</h2>
           <img class="figure-img" src="static/images/phases.png" alt="Phase ordering in the Human-Present and Human-Not-Present AP2 flows">
           <div class="content has-text-justified" style="margin-top: 1.5rem;">
             <p>
-              AP2 leaves deployment choices to implementers, so the practical threat surface depends on the
-              architecture. We identify five architecture classes, each exposing at least one threat that the others
-              do not:
+              We analyze AP2 v0.2 across five lifecycle phases, in both the Human-Present (HP) and Human-Not-Present
+              (HNP) flows, and five deployment architectures: single agents (A1), isolated MCP (A2), multi-agent (A3),
+              marketplace (A4), and shared MCP (A5).
             </p>
-            <ul>
-              <li><strong>A1</strong>: Single-agent Shopping Agent and single-agent Merchant Agent (baseline)</li>
-              <li><strong>A2</strong>: Single agents with isolated MCP servers</li>
-              <li><strong>A3</strong>: Multi-agent Shopping Agent and multi-agent Merchant Agent</li>
-              <li><strong>A4</strong>: Marketplace that routes transactions to sub-merchants</li>
-              <li><strong>A5</strong>: Shared MCP server used by both the Shopping Agent and the Merchant Agent</li>
-            </ul>
           </div>
         </div>
       </div>
@@ -214,8 +187,8 @@
           <h2 class="title is-3">Five Attack Families</h2>
           <div class="content has-text-justified">
             <p>
-              The 48 threats are grouped by the AP2 security object each one corrupts. Eight threats reach the AIVSS
-              High band in at least one architecture.
+              The 48 threats are grouped by the AP2 security object each one corrupts. Eight reach the AIVSS High band
+              in at least one architecture.
             </p>
           </div>
           <table class="table is-fullwidth is-striped results">
@@ -237,59 +210,68 @@
     </div>
   </section>
 
-  <!-- PoC attacks -->
+  <!-- Evaluation -->
   <section class="section">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
         <div class="column is-four-fifths">
-          <h2 class="title is-3">Proof-of-Concept Attacks</h2>
+          <h2 class="title is-3">Evaluation</h2>
           <div class="content has-text-justified">
             <p>
-              Five attacks on our AP2 testbed cover all eight High-risk threats. None of them breaks the underlying
-              signature scheme: AP2 artifacts remain cryptographically valid while the transaction no longer reflects
-              the user's intent or the verifier's security policy.
+              We evaluate the threat catalog, the AIVSS risk assessment, and the scanner's layered design through
+              three research questions.
+            </p>
+
+            <h4>RQ1: Threat catalog comparison</h4>
+            <p>
+              We ran STRIDE-GPT, an independent threat-modeling baseline, five times per architecture (25 runs,
+              720 threat rows) and mapped its output to our catalog. It elicited <strong>42 of our 48 threats
+              (87.5%)</strong> fully or partially, and every STRIDE-GPT row mapped to an existing catalog item, so it
+              surfaced no threat missing from our catalog. Two independent annotators judged all 6 non-elicited
+              threats to be distinct.
             </p>
           </div>
+          <table class="table is-fullwidth is-striped results">
+            <thead>
+              <tr><th>Family</th><th>Full</th><th>Partial</th><th>Not elicited</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>F1 Semantic Manipulation</td><td>6</td><td>3</td><td>1</td><td>10</td></tr>
+              <tr><td>F2 Authority Spoofing</td><td>5</td><td>3</td><td>1</td><td>9</td></tr>
+              <tr><td>F3 Supply-Chain &amp; Trust-Root</td><td>8</td><td>4</td><td>1</td><td>13</td></tr>
+              <tr><td>F4 State-Binding</td><td>4</td><td>3</td><td>2</td><td>9</td></tr>
+              <tr><td>F5 Accountability</td><td>4</td><td>2</td><td>1</td><td>7</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>27</strong></td><td><strong>15</strong></td><td><strong>6</strong></td><td><strong>48</strong></td></tr>
+            </tbody>
+          </table>
 
-          <div class="attack-card">
-            <h4>AM1: Authorization Beyond Stated Intent <span class="tag is-info is-light">T-23 &rarr; T-1 &rarr; T-4</span></h4>
-            <p>A malicious merchant combines consent-policy drift, merchant-controlled context, and an incomplete tool mapping to turn a request for one $50 camera into authority for an $80 checkout with no payee restriction.</p>
-          </div>
-          <div class="attack-card">
-            <h4>AM2: AP2 Extension URI Downgrade <span class="tag is-info is-light">T-27</span></h4>
-            <p>A look-alike AP2 extension URI passes loose URI matching and binds the Shopping Agent to an endpoint implementing an older protocol version, removing the context-binding and replay protections of AP2 v0.2.</p>
-          </div>
-          <div class="attack-card">
-            <h4>AM3: Parameter Poisoning in risk_data <span class="tag is-info is-light">T-34</span></h4>
-            <p>An attacker using a stolen card inserts a low-risk score and a false step-up-completed claim into mutable <code>risk_data</code>, suppressing the OTP or 3DS2 challenge.</p>
-          </div>
-          <div class="attack-card">
-            <h4>AM4: Role Confusion at a Shared Tool Layer <span class="tag is-info is-light">T-29 &rarr; T-15</span></h4>
-            <p>A malicious merchant peer uses a shared-MCP tool-name collision to obtain live transaction context, then exploits missing caller-role authentication to invoke Credential Provider-reserved operations.</p>
-          </div>
-          <div class="attack-card">
-            <h4>AM5: Cross-Tenant Credential Theft <span class="tag is-info is-light">T-42</span></h4>
-            <p>A malicious tenant submits transaction references to a Credential Provider whose shared credential store is not scoped by tenant, and receives another merchant's customer token.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Scanner -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">The AP2 Security Scanner</h2>
-          <div class="content has-text-justified">
+          <div class="content has-text-justified" style="margin-top: 2rem;">
+            <h4>RQ2: Risk-score reproducibility</h4>
             <p>
-              The scanner profiles a deployment's architecture, roles, and exposed surfaces, filters the threat catalog
-              to the applicable threats, and runs threat-specific checks in three layers: a deterministic
-              <strong>Passive</strong> layer over source code and configuration, an LLM-driven
-              <strong>Cross-Role Differential Specification Evaluator (CDSE)</strong> that compares what each role signs,
-              verifies, and executes, and an LLM-driven <strong>Adversarial</strong> layer that runs reproducible probes
-              against a test instance. Each layer detects at least one seeded threat that both other layers miss.
+              Eight independent raters from academia and industry applied the CVSS v4.0 and AARS rubric to 28 threats
+              spanning all five families. Participants reproduced the reference severity band in
+              <strong>134 of 144 ratings (93.1%)</strong>.
+            </p>
+          </div>
+          <table class="table is-fullwidth is-striped results">
+            <thead>
+              <tr><th>Agreement statistic (28 threats)</th><th>Estimate</th><th>95% CI</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gwet's AC2 (quadratic)</td><td><strong>0.973</strong></td><td>[0.938, 1.000]</td></tr>
+              <tr><td>Krippendorff's &alpha; (quadratic)</td><td>0.828</td><td>[0.596, 0.971]</td></tr>
+              <tr><td>Exact pairwise agreement</td><td>0.907</td><td>[0.828, 0.978]</td></tr>
+            </tbody>
+          </table>
+
+          <div class="content has-text-justified" style="margin-top: 2rem;">
+            <h4>RQ3: Scanner-layer contribution</h4>
+            <p>
+              Our scanner profiles an AP2 deployment and checks the applicable threats in three layers: a deterministic
+              <strong>Passive</strong> layer over code and configuration, an LLM-driven cross-role consistency layer
+              (<strong>CDSE</strong>), and an LLM-driven <strong>Adversarial</strong> layer that probes a test instance.
+              An ablation on our AP2 testbed shows that each layer detects at least one seeded threat that both other
+              layers miss, and no layer subsumes the others.
             </p>
           </div>
           <table class="table is-fullwidth is-striped results">
@@ -303,7 +285,7 @@
               <tr><td>A5 Shared MCP</td><td><strong>1.00</strong></td><td>0.83</td><td>0.87</td><td>0.17</td></tr>
             </tbody>
           </table>
-          <p class="is-size-6">Mean recall over five runs on our controlled AP2 testbed (fraction of applicable seeded threats detected).</p>
+          <p class="is-size-6">Scanner recall, mean over five runs (fraction of applicable seeded threats detected).</p>
         </div>
       </div>
     </div>

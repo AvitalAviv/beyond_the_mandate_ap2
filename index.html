@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="static/css/index.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
   <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
@@ -42,6 +42,9 @@
   <script defer src="static/js/index.js"></script>
 
   <style>
+    /* Same fonts as the Nerfies-style project pages: Noto Sans body, Google Sans title/authors */
+    body, .title.is-3, .title, .subtitle, .button, .copy-bibtex-btn { font-family: 'Noto Sans', sans-serif !important; }
+    .publication-title, .publication-authors, .teaser { font-family: 'Google Sans', sans-serif !important; }
     .figure-img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 12px; }
     .stat-box { padding: 1.25rem 0.5rem; }
     .stat-num { font-size: 2.5rem; font-weight: 800; color: #2563eb; line-height: 1.1; }
@@ -106,32 +109,6 @@
     </div>
   </section>
 
-  <!-- Teaser figure -->
-  <section class="hero teaser">
-    <div class="container is-max-desktop">
-      <div class="hero-body has-text-centered">
-        <img class="figure-img" src="static/images/roles.png" alt="The five AP2 protocol roles and the interactions among them">
-        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
-          AP2 signs the mandates, but not the context that shapes them. A manipulated pre-signing path can yield a
-          cryptographically valid mandate chain that authorizes a transaction the user never intended.
-        </h2>
-      </div>
-    </div>
-  </section>
-
-  <!-- Key numbers -->
-  <section class="section" style="padding-top: 1rem; padding-bottom: 2rem;">
-    <div class="container is-max-desktop">
-      <div class="columns is-mobile is-multiline is-centered has-text-centered">
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">48</div><div class="stat-label">threats cataloged</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">attack families</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">deployment architectures</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">8</div><div class="stat-label">High-risk threats (AIVSS)</div></div>
-        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">proof-of-concept attacks</div></div>
-      </div>
-    </div>
-  </section>
-
   <!-- Abstract -->
   <section class="section hero is-light">
     <div class="container is-max-desktop">
@@ -166,6 +143,32 @@
             </p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser figure -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body has-text-centered">
+        <img class="figure-img" src="static/images/roles.png" alt="The five AP2 protocol roles and the interactions among them">
+        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+          AP2 signs the mandates, but not the context that shapes them. A manipulated pre-signing path can yield a
+          cryptographically valid mandate chain that authorizes a transaction the user never intended.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key numbers -->
+  <section class="section" style="padding-top: 1rem; padding-bottom: 2rem;">
+    <div class="container is-max-desktop">
+      <div class="columns is-mobile is-multiline is-centered has-text-centered">
+        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">48</div><div class="stat-label">threats cataloged</div></div>
+        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">attack families</div></div>
+        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">deployment architectures</div></div>
+        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">8</div><div class="stat-label">High-risk threats (AIVSS)</div></div>
+        <div class="column is-one-fifth-tablet is-one-third-mobile stat-box"><div class="stat-num">5</div><div class="stat-label">proof-of-concept attacks</div></div>
       </div>
     </div>
   </section>
